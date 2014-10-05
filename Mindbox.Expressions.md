@@ -30,3 +30,31 @@ Expression<Func<int, int, int>> squareSumExpression = (x, y) =>
     squareExpression.Compile().Invoke(x) + 
     squareExpression.Compile().Invoke(y);
 ```
+
+### Second Step
+
+Save the resulting expression to a variable and call `ExpandExpressions()` method on it:
+
+```c#
+Expression<Func<int, int, int>> squareSumExpression = (x, y) => 
+    squareExpression.Evaluate(x) + squareExpression.Evaluate(y);
+var expandedExpression = squareSumExpression.ExpandExpressions();
+```
+
+You get expanded expression containing just
+```c#
+(x, y) => (x * x) + (y * y);
+```
+
+Or better use it in IQueryable methods and call `ExpandExpressions()` method on resulting `IQueryable<>` before it gets enumerated (or translated in any other way):
+
+```c#
+IQueryable<Man> query = ...;
+Expression<Func<Man, bool>> isGirlExpression = ...;
+Expression<Func<Man, int>> ageExpression = ...;
+var result = query
+    .Where(x => isGirlExpression.Evaluate(x) && 
+        (ageExpression.Evaluate(x) >= 18))
+    .ExpandExpressions()
+    .ToList();
+```
