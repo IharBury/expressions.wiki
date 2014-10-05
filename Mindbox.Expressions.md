@@ -55,6 +55,7 @@ Expression<Func<Man, int>> ageExpression = ...;
 var result = query
     .Where(x => isGirlExpression.Evaluate(x) && 
         (ageExpression.Evaluate(x) >= 18))
+    .OrderBy(x => x.Name)
     .ExpandExpressions()
     .ToList();
 ```
