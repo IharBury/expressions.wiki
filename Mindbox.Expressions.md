@@ -14,18 +14,19 @@ Use Evaluate method to include expressions into each other:
 
 ```c#
 Expression<Func<int, int>> squareExpression = x => x * x;
-Expression<Func<int, int, int>> squareSumExpression =
-    (x, y) => squareExpression.Evaluate(x) + squareExpression.Evaluate(y);
+Expression<Func<int, int, int>> squareSumExpression = (x, y) => 
+    squareExpression.Evaluate(x) + squareExpression.Evaluate(y);
 ```
 
 Alternatively you can use `Compile()` method instead:
 ```c#
-Expression<Func<int, int, int>> squareSumExpression =
-    (x, y) => squareExpression.Compile()(x) + squareExpression.Compile()(y);
+Expression<Func<int, int, int>> squareSumExpression = (x, y) =>
+    squareExpression.Compile()(x) + squareExpression.Compile()(y);
 ```
 
 Or even:
 ```c#
-Expression<Func<int, int, int>> squareSumExpression =
-    (x, y) => squareExpression.Compile().Invoke(x) + squareExpression.Compile().Invoke(y);
+Expression<Func<int, int, int>> squareSumExpression = (x, y) => 
+    squareExpression.Compile().Invoke(x) + 
+    squareExpression.Compile().Invoke(y);
 ```
