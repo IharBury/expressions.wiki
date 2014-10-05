@@ -59,3 +59,53 @@ var result = query
     .ExpandExpressions()
     .ToList();
 ```
+
+# Referencing class members for use in reflection
+
+## Problem
+
+Visual Studio and other code editors support automated refactorings allowing you, for example, to rename class members. However sometimes we do not reference class members in code directly but access or reference them via reflection by name. But names are just strings and automated tools cannot handle them.
+
+## Solution
+
+`ReflectionExpressions` class allows you to reference class members by building an expression referencing them. Expressions are just code so the tools can handle them.
+
+To get `MethodInfo` of an instance method (or an extension method):
+
+```c#
+class SomeClass
+{
+    string GetSomething(int x, double y);
+}
+
+var methodInfo = ReflectionExpressions.GetMethodInfo<SomeClass>(
+    someClass => someClass.GetSomething(
+        default(int), 
+        default(double));
+```
+
+To get `MethodInfo` of a static method:
+
+```c#
+class SomeClass
+{
+    static string GetSomething(int x, double y);
+}
+
+var methodInfo = ReflectionExpressions.GetMethodInfo(
+    () => SomeClass.GetSomething(
+        default(int), 
+        default(double));
+```
+
+If you need just a name, you can use `GetMethodName` methods. If you aren't sure the expression you use is valid, you can use `TryGetMethodInfo` and `TryGetMethodName` methods.
+
+The same for properties and fields:
+* `GetPropertyInfo`
+* `GetPropertyName`
+* `TryGetPropertyInfo`
+* `TryGetPropertyName`
+* `GetFieldInfo`
+* `GetFieldName`
+* `TryGetFieldInfo`
+* `TryGetFieldName`
