@@ -49,13 +49,13 @@ You get expanded expression containing just
 Or better use it in IQueryable methods and call `ExpandExpressions()` method on resulting `IQueryable<>` before it gets enumerated (or translated in any other way):
 
 ```c#
-IQueryable<Man> query = ...;
-Expression<Func<Man, bool>> isGirlExpression = ...;
-Expression<Func<Man, int>> ageExpression = ...;
+IQueryable<Human> query = ...;
+Expression<Func<Human, bool>> isGirlExpression = ...;
+Expression<Func<Human, int>> ageExpression = ...;
 var result = query
-    .Where(x => isGirlExpression.Evaluate(x) && 
-        (ageExpression.Evaluate(x) >= 18))
-    .OrderBy(x => x.Name)
+    .Where(human => isGirlExpression.Evaluate(human) && 
+        (ageExpression.Evaluate(human) >= 18))
+    .OrderBy(human => human.Name)
     .ExpandExpressions()
     .ToList();
 ```
