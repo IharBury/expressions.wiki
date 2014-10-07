@@ -60,6 +60,22 @@ var result = query
     .ToList();
 ```
 
+## Special Cases
+
+Often you just need to combine boolean expressions with same parameters via `AndAlso` (`&&`) or `OrElse` (`||`). You can do it via extension methods:
+
+```c#
+Expression<Func<Human, bool>> isGirlExpression = ...;
+var combinedViaAndAlso = isGirlExpression.AndAlso(human => human.Age >= 18);
+```
+
+Or if you have a non-empty collection of such expressions, you can combine them all at once:
+
+```c#
+IEnumerable<Expression<Func<Human, bool>>> expressions = ...;
+var combinedViaAndAlso = BooleanExpressions.CombineViaAndAlso(expressions);
+```
+
 # Referencing class members for use in reflection
 
 ## Problem
