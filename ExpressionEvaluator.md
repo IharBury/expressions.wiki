@@ -1,7 +1,0 @@
-`ExpandExpressions` method needs to evaluate parts of the expressions containing nested expressions to work. However evaluating all possible expressions is a hard work. An easy way to evaluate any expression is to compile it into a delegate and then invoke the delegate. But compiling takes time and memory that is not freed until the application domain is unloaded.
-
-Usually expressions to be evaluated contain only some simple things like method calls, property access and field access. For those cases we have built-in evaluation support that doesn't require compilation. For all other cases we do compile the expression.
-
-If your expressions are not so simple and get compiled, you can extend our logic to handle your cases without compilation. You need to create a class derived from `ExpressionEvaluator`, create its instance and set it to `ExpressionEvaluator.Instance` static property.
-
-The method you should override is `bool TryEvaluateWithoutCompiling(Expression expression, out object result)`. If you can evaluate the expression, put result to the out parameter `result` and return `true`. Otherwise put `null` to `result` and return `false`. You can also call that same method to evaluate any expression parts.
