@@ -127,3 +127,36 @@ The same for properties and fields:
 * `GetFieldName`
 * `TryGetFieldInfo`
 * `TryGetFieldName`
+
+# Building expressions and delegates with parameters of anonymous type
+
+## Problem
+
+Anonymous types are very convenient sometimes but you cannot use them as lambda arguments unless the lambda is an argument in a method that has the required type with generic parameters already bound.
+
+## Solution
+
+`Lambda` class contains static methods `Expression` and `Func` that allows you to treat your lambda as either expression or delegate with the right parameter types. To specify parameter types you just pass any value of the anonymous (or usual) type you need to the method. If you have `IEnumerable` of anonymous types, you can get value of the anonymous type via `DefaultElement` extension method.
+
+```c#
+var query = Enumerable
+    .Range(0, 10)
+    .Select(friendNumber => new
+    {
+        Number = friendNumber,
+        IsWinner = friendNumber % 2 == 0
+    });
+var prize = new
+{
+    Name = "Shiny",
+    Cost = 1000000M
+};
+var prizeCostByFriendNumberExpression = Lambda.Expression(
+    query.DefaultElement(),
+    prize,
+    (friend, possiblePrize) => friend.IsWinner ? possiblePrize.Cost : (decimal?)null);
+var prizeCostByFriendNumberDelegate = Lambda.Func(
+    query.DefaultElement(),
+    prize,
+    (friend, possiblePrize) => friend.IsWinner ? possiblePrize.Cost : (decimal?)null);
+```
